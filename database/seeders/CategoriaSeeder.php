@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\DB;
 class CategoriaSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Funció per inserir les dades de les categorias a la base de dades.
+     * Aquesta funció esborra les dades existents i insereix les noves dades de categorias.
      */
     public function run(): void
     {

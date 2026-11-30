@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 class AutorSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Dades de autores per a insertar a la base de dades
      */
     public function run(): void
     {

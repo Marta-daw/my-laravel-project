@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 class IdiomaSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Funció per inserir les dades dels idiomes a la base de dades.
      */
     public function run(): void
     {
