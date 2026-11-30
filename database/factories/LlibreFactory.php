@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Llibre>
+ * Factory per crear instàncies de la classe Llibre
  */
 class LlibreFactory extends Factory
 {

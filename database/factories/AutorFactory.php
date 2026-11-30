@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Autor>
+ * Factory per crear instàncies de la classe Autor
  */
 class AutorFactory extends Factory
 {

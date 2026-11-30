@@ -10,7 +10,7 @@ use App\Models\Categoria;
 class CategoriaController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Funció per a recuperar totes les categories de la base de dades i retornar-les en format JSON.
      */
     public function index()
     {
@@ -18,7 +18,7 @@ class CategoriaController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Funció per a crear i afegir una nova categoria a la base de dades.
      */
     public function store(StoreCategoriaRequest $request)
     {
@@ -28,7 +28,7 @@ class CategoriaController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Funció per a mostrar una categoria específica que tinguem guardada a la base de dades en format JSON.
      */
     public function show(string $id)
     {
@@ -38,28 +38,24 @@ class CategoriaController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Funció per a actualitzar una categoria específica que tinguem guardada a la base de dades.
      */
     public function update(StoreCategoriaRequest $request, Categoria $categoria)
     {
         $validate = $request->validated();
 
-        //$categoria = Categoria::findOrFail($categoria->id);
-
         $categoria->update($validate);
 
-        //return redirect()->back()->with('success', 'Categoria actualitzada correctament');
         return response()->json($categoria->fresh(), 200);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Funció per a eliminar una categoria específica que tinguem guardada a la base de dades.
      */
     public function destroy(Categoria $categoria)
     {
         $categoria->delete();
 
-        //return response()->json(null, 204);
         return response()->noContent();
     }
 }

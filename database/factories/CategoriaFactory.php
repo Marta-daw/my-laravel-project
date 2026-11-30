@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Categoria>
+ * Factory per crear instàncies de la classe Categoria
  */
 class CategoriaFactory extends Factory
 {

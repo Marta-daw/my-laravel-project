@@ -10,7 +10,7 @@ use App\Models\Idioma;
 class IdiomaController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Funció per a recuperar tots els idiomes de la base de dades i retornar-los en format JSON.
      */
     public function index()
     {
@@ -18,7 +18,7 @@ class IdiomaController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Funció per a crear i afegir un nou idioma a la base de dades.
      */
     public function store(StoreIdiomaRequest $request)
     {
@@ -28,7 +28,7 @@ class IdiomaController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Funció per a mostrar un idioma específic que tinguem guardat a la base de dades en format JSON.
      */
     public function show(string $id)
     {
@@ -38,13 +38,12 @@ class IdiomaController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Funció per a actualitzar un idioma específic que tinguem guardat a la base de dades.
      */
     public function update(StoreIdiomaRequest $request, Idioma $idioma)
     {
         $validate = $request->validated();
 
-        //$idioma= Idioma::findOrFail($idioma->id);
         $idioma->update($validate);
 
         //return redirect()->back()->with('success', 'Idioma actualitzat correctament');
@@ -52,14 +51,12 @@ class IdiomaController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Funció per a eliminar un idioma específic que tinguem guardat a la base de dades.
      */
     public function destroy(Idioma $idioma)
     {
         $idioma->delete();
 
-        //return redirect()->back()->with('success', 'Idioma eliminat correctament');
-        //return response()->json(null, 204);
         return response()->noContent();
     }
 }

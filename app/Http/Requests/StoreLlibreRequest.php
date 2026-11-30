@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class StoreLlibreRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Determina si l'usuari està autoritzat per fer aquesta sol·licitud.
      */
     public function authorize(): bool
     {
@@ -15,7 +15,7 @@ class StoreLlibreRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Obté les regles de validació que s'apliquen a la sol·licitud.
      *
      * @return array<string, \Illuminate\Contracts\Validation\Rule|array|string>
      */
