@@ -10,7 +10,7 @@ use App\Models\Autor;
 class AutorController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Funció per a recuperar tots els autors de la base de dades i retornar-los en format JSON.
      */
     public function index()
     {
@@ -18,7 +18,7 @@ class AutorController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Funció per a crear i afegir un nou autor a la base de dades.
      */
     public function store(StoreAutorRequest $request)
     {
@@ -29,7 +29,7 @@ class AutorController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Funció per a mostrar un autor específic que tinguem guardat a la base de dades en format JSON.
      */
     public function show(string $id)
     {
@@ -40,7 +40,7 @@ class AutorController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Funció per a actualitzar un autor específic que tinguem guardat a la base de dades.
      */
     public function update(StoreAutorRequest $request, Autor $autor)
     {   
@@ -52,7 +52,7 @@ class AutorController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Funció per a eliminar un autor específic que tinguem guardat a la base de dades.
      */
     public function destroy(Autor $autor)
     {
