@@ -7,7 +7,12 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Funció per crear la taula 'llibres' amb les seves columnes i restriccions.
+     * Aquesta taula conté informació sobre els llibres, incloent el títol, el nombre de pàgines,
+     * la sinopsi, l'idioma, l'estat de lectura, la puntuació i la portada.
+     * També s'estableix una relació amb la taula 'idiomas' a través de la clau forana 'idioma_id'.
+     * La puntuació és un camp opcional que pot ser nul i ha de estar entre 0 i 5 si s'assigna un valor.
+     * La portada és un camp opcional que pot contenir una URL a la imatge de la portada del llibre.
      */
     public function up(): void
     {
@@ -29,7 +34,9 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Funció per eliminar la taula 'llibres' en cas de revertir la migració.
+     * Aquesta funció assegura que la taula esborri correctament totes les seves
+     * dades i relacions amb altres taules, mantenint la integritat de la base de dades.
      */
     public function down(): void
     {

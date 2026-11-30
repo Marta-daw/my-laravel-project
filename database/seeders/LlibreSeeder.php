@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\DB;
 class LlibreSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Funció per inserir les dades dels llibres a la base de dades.
+     * A més, també s'inseriran les relacions entre llibres i autors, així com llibres i categories.
      */
     public function run(): void
     {
