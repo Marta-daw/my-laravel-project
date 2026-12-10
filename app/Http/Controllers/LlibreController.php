@@ -28,12 +28,24 @@ class LlibreController extends Controller
     public function index(Request $request)
     {
         // Definir los campos a usar para ordenar.
-        $allowedSorts = ['titulo', 'created_at'];
+        $allowedSorts = [
+            'titulo',
+            'titulo_desc',
+            'autor',
+            'autor_desc',
+            'categoria',
+            'categoria_desc',
+            'created_at',
+        ];
 
         // Comprobar que el valor de 'sort' es uno de los permitidos por defecto.
-        $sort = in_array($request->string('sort')->toString(), $allowedSorts, true)
-            ? $request->string('sort')->toString()
-            : 'titulo';
+        $sort = $request->input('sort', 'titulo');
+
+        if (!is_string($sort) || !in_array($sort, $allowedSorts, true)) {
+            $sort = 'titulo';
+        }
+
+        $direction = str_ends_with($sort, '_desc') ? 'desc' : 'asc';
 
         // Limitar el número de resultados por página a un máximo de 50
         $perPage = min(
@@ -46,9 +58,68 @@ class LlibreController extends Controller
         // enviado el parámetro 'search', con orderBy() ordenamos los resultados por el campo 
         // indicado en la variable '$sort' y con paginate() limitamos el número de resultados 
         // por página establecido en la variable '$perPage'.
-        $llibres = Llibre::with('autores', 'categorias', 'idioma')
-            ->when($request->filled('search'), fn ($query) => $query->where('titulo', 'like', '%' . $request->string('search')->toString() . '%'))
-            ->orderBy($sort)
+       $query = Llibre::with('autores', 'categorias', 'idioma')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where(
+                    'titulo',
+                    'like',
+                    '%' . $request->string('search')->toString() . '%'
+                );
+            })
+            ->when($request->filled('autor_id'), function ($query) use ($request) {
+                $query->whereHas('autores', function ($autors) use ($request) {
+                    $autors->whereKey($request->input('autor_id'));
+                });
+            })
+            ->when($request->filled('categoria_id'), function ($query) use ($request) {
+                $query->whereHas('categorias', function ($categorias) use ($request) {
+                    $categorias->whereKey($request->input('categoria_id'));
+                });
+            })
+            ->when(
+                $request->filled('idioma_id'),
+                fn ($query) => $query->where('idioma_id', $request->input('idioma_id'))
+            );
+
+        switch ($sort) {
+            case 'titulo':
+            case 'titulo_desc':
+                $query->orderBy('llibres.titulo', $direction);
+                break;
+
+            case 'created_at':
+                $query->orderBy('llibres.created_at', $direction);
+                break;
+
+            case 'autor':
+            case 'autor_desc':
+                $autorPerOrdenar = Autor::query()
+                    ->select('autors.nombre')
+                    ->join('autor_llibre', 'autors.id', '=', 'autor_llibre.autor_id')
+                    ->whereColumn('autor_llibre.llibre_id', 'llibres.id')
+                    ->orderBy('autors.nombre')
+                    ->orderBy('autors.apellido_1')
+                    ->orderBy('autors.apellido_2')
+                    ->limit(1);
+
+                $query->orderBy($autorPerOrdenar, $direction);
+                break;
+
+            case 'categoria':
+            case 'categoria_desc':
+                $categoriaPerOrdenar = Categoria::query()
+                    ->select('categorias.nombre')
+                    ->join('categoria_llibre', 'categorias.id', '=', 'categoria_llibre.categoria_id')
+                    ->whereColumn('categoria_llibre.llibre_id', 'llibres.id')
+                    ->orderBy('categorias.nombre')
+                    ->limit(1);
+
+                $query->orderBy($categoriaPerOrdenar, $direction);
+                break;
+        }
+
+        $llibres = $query
+            ->orderBy('llibres.id')
             ->paginate($perPage);
 
         return response()->json($llibres);
