@@ -204,9 +204,9 @@ Las rutas actuales del frontend son:
 | `/biblioteca` | Dashboard de la biblioteca |
 | `/llibres` | Lista de libros |
 | `/biblioteca/llibres/nou` | Crear un libro |
-| `/biblioteca/llibres/{id}/editar` | Editar un libro |
+| `/biblioteca/llibres/:id/editar` | Editar un libro |
 
-La configuración se encuentra en `resources/js/router/Index.js`; en Linux, el uso de mayúsculas y minúsculas en los nombres de archivo es significativo.
+La configuración se encuentra en `resources/js/router/Index.js`; en Linux, el uso de mayúsculas y minúsculas en los nombres de archivo es significativo. Laravel devuelve la vista `app.blade.php` tanto para la ruta raíz como para las demás rutas del frontend SPA.
 
 La biblioteca permite listar libros paginados, consultar sus relaciones, ver el detalle, crear, editar y eliminar libros. Las portadas se suben como archivos de imagen y se guardan en `storage/app/public/portades`; para servirlas desde el navegador es necesario crear el enlace simbólico:
 
@@ -285,6 +285,7 @@ Las rutas API se encuentran en `routes/api.php` y Laravel les añade automática
 | `PUT` | `/api/idiomas/{id}` | Actualiza un idioma |
 | `DELETE` | `/api/idiomas/{id}` | Elimina un idioma |
 | `GET` | `/api/llibres` | Lista de libros con relaciones |
+| `GET` | `/api/llibres/count` | Ruta registrada, pero pendiente: su acción de controlador no está implementada |
 | `GET` | `/api/llibres/{id}` | Detalle de un libro |
 | `GET` | `/api/llibres/{id}/autors` | Autores de un libro |
 | `GET` | `/api/llibres/lectures` | Estadísticas del estado de lectura |
@@ -293,7 +294,7 @@ Las rutas API se encuentran en `routes/api.php` y Laravel les añade automática
 | `PUT` | `/api/llibres/{id}` | Actualiza un libro |
 | `DELETE` | `/api/llibres/{id}` | Elimina un libro |
 
-La lista de libros acepta los parámetros `search`, `sort` (`titulo` o `created_at`) y `per_page` (entre 1 y 50). La respuesta está paginada.
+La lista de libros acepta `search` (busca por título), `autor_id`, `categoria_id` e `idioma_id` como filtros. `sort` admite `titulo`, `titulo_desc`, `autor`, `autor_desc`, `categoria`, `categoria_desc` y `created_at`; el valor predeterminado es `titulo`. `per_page` limita los resultados por página entre 1 y 50, con un valor predeterminado de 10. La respuesta está paginada.
 
 Para crear y actualizar libros se envían los campos del formulario mediante `multipart/form-data`. El frontend utiliza `POST` con `_method=PUT` para actualizar cuando puede incluir una portada.
 
