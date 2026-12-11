@@ -1,5 +1,17 @@
 <template>
-    <h1 class="text-h4 q-mb-md text-bold">{{ props.esEdicio ? 'Editar llibre' : 'Crear llibre' }}</h1>
+    
+    <div class="row col-12">
+        <h1 class="text-h4 q-mb-md text-bold">{{ props.esEdicio ? 'Editar llibre' : 'Crear llibre' }}</h1>
+        <q-btn
+            class="q-ml-auto q-mb-md"
+            outline
+            border-color="primary"
+            icon="arrow_back"
+            label="Torna a la biblioteca"
+            aria-label="Torna a la biblioteca"
+            to="/llibres"
+        />
+    </div>
     <q-form @submit.prevent="enviar">
         <q-input v-model="form.titulo" label="Títol" filled class="q-mb-sm" />
         <q-input v-model="form.sinopsis" label="Sinopsi" type="textarea" filled class="q-mb-sm"/>

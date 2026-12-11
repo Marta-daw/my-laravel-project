@@ -11,6 +11,14 @@
                 aria-label="Afegir un llibre nou"
                 @click="router.push('/biblioteca/llibres/nou')"
             />
+            <q-btn
+                class="q-ml-md q-mb-md"
+                color="primary"
+                icon="arrow_back"
+                label="Tornar al dashboard"
+                aria-label="Tornar al dashboard"
+                @click="router.push('/biblioteca')"
+            />
         </div>
 
         <div class="col-12">
